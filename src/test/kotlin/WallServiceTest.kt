@@ -33,4 +33,25 @@ class WallServiceTest {
 
         assertFalse(result)
     }
+    @Test
+    fun nullableFieldsDefaultToNull() {
+        val post = Post()
+        assertNull(post.text)
+        assertNull(post.copyright)
+        assertNull(post.original)
+    }
+
+    @Test
+    fun addPreservesNullText() {
+        val post = Post()
+        val added = WallService.add(post)
+        assertNull(added.text)
+    }
+
+    @Test
+    fun updateWithNullTextWorks() {
+        val added = WallService.add(Post(text = "Был текст"))
+        val updated = added.copy(text = null)
+        assertTrue(WallService.update(updated))
+    }
 }
